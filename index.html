@@ -103,6 +103,7 @@ pre.copy{white-space:pre-wrap;font-family:'IBM Plex Sans',Arial,sans-serif;font-
       <label class="f"><span data-ms="Tempoh DM (tahun)">Diabetes duration (years)</span><input type="number" id="dur" min="0" max="70" step="0.5" data-ph-en="0 if &lt;1 year" data-ph-ms="0 jika &lt;1 tahun" placeholder="0 if <1 year"></label>
       <label class="f">BMI (kg/m²)<input type="number" id="bmi" min="10" max="80" step="0.1"></label>
       <label class="f">eGFR (mL/min/1.73m²)<input type="number" id="egfr" min="0" max="200" data-ph-en="optional" data-ph-ms="pilihan" placeholder="optional"></label>
+      <label class="f">UACR (mg/mmol)<input type="number" id="uacr" min="0" max="2000" step="0.1" data-ph-en="optional" data-ph-ms="pilihan" placeholder="optional"></label>
     </div>
     <h3 data-ms="Penyakit kardiovaskular dan kerosakan organ sasaran">Cardiovascular disease and target organ damage</h3>
     <div class="chk">
@@ -300,6 +301,7 @@ pre.copy{white-space:pre-wrap;font-family:'IBM Plex Sans',Arial,sans-serif;font-
     <tr><td class="c" data-ms="&gt;10.0% / &gt;13.0 atau bergejala">&gt;10.0% / &gt;13.0 or symptomatic</td><td data-ms="Insulin basal + metformin (± gliclazide)">Basal insulin + metformin (± gliclazide)</td></tr>
     </table>
     <p class="note" data-ms="Susunan ubat dalam kalkulator: (1) metformin dahulu, kecuali tidak toleran atau kontraindikasi; (2) tambahan pilihan utama: gliclazide atau DPP-4i; (3) SGLT2-i bagi pesakit kegagalan jantung atau DKD, termasuk untuk perlindungan organ walaupun HbA1c sudah capai sasaran, tertakluk kepada kuota dan ketersediaan; (4) insulin. GLP-1 RA disebut dalam CPG tetapi tidak tersedia di klinik kesihatan; jika pesakit ingin membelinya sendiri, doktor boleh memberi konsultasi.">Drug order used by the calculator: (1) metformin first, unless intolerant or contraindicated; (2) preferred add-on: gliclazide or DPP-4i; (3) SGLT2-i for patients with heart failure or DKD, including for organ protection even when HbA1c is at target, subject to quota and availability; (4) insulin. GLP-1 RA appears in the CPG but is not available in health clinics; if the patient wishes to buy it privately, the doctor can provide counselling.</p>
+    <p class="note" data-ms="UACR (mg/mmol): &lt;3 normal (A1); 3–30 albuminuria sederhana (A2); &gt;30 albuminuria teruk (A3). UACR ≥3 dikira sebagai albuminuria (DKD); sahkan dengan 2 daripada 3 sampel positif dalam tempoh 3–6 bulan. Saring UACR dan eGFR setahun sekali.">UACR (mg/mmol): &lt;3 normal (A1); 3–30 moderately increased albuminuria (A2); &gt;30 severely increased (A3). UACR ≥3 is counted as albuminuria (DKD); confirm with 2 of 3 positive samples within 3–6 months. Screen UACR and eGFR once a year.</p>
     <p class="note" data-ms="Pemantauan: HbA1c setiap 6 bulan (kekangan kos); di antaranya, rawatan dititrasi pada setiap lawatan berpandukan FBS kapilari atau SMBG; selang lawatan mengikut kapasiti klinik, disyorkan tidak melebihi 3 bulan selagi sasaran belum dicapai. Sasaran puasa 4.4–7.0 mmol/L (CPG Jadual 3-5); warga emas 5.0–7.2 (sihat), 5.0–8.3 (kompleks), 5.6–10.0 (sangat kompleks) (CPG Jadual 6-2). Selepas makan: 4.4–8.5 mmol/L. Insulin (CPG Rajah 3-2): basal 10 U atau 0.1–0.2 U/kg; titrasi berpandukan glukosa puasa; kurangkan 10–20% jika hipoglisemia. Jika HbA1c masih atas sasaran walaupun FPG tercapai, atau dos basal &gt;0.5 U/kg: tambah insulin prandial 4 U atau 10% dos basal, titrasi 1–2 U atau 10–15% setiap 3 hari. Jumlah dos &gt;1.5–2.0 U/kg: cari punca (kepatuhan, teknik, jangkitan). Hentikan SU apabila menggunakan insulin penuh. Glibenclamide tidak disyorkan bagi umur &gt;60. Pilihan ubat mengikut profil pesakit (CPG Rajah 3-5): ASCVD (SGLT2-i / GLP-1 RA), kegagalan jantung (SGLT2-i), DKD (SGLT2-i, jangan mula jika eGFR &lt;30), obes (GLP-1 RA / SGLT2-i), risiko hipoglisemia (DPP-4i / SGLT2-i). Metformin: separuh dos pada eGFR 30–44, hentikan jika eGFR &lt;30. Ketersediaan ubat tertakluk kepada Formulari Ubat KKM dan kategori preskriber.">Monitoring: HbA1c every 6 months (cost constraint); in between, treatment is titrated at every visit guided by capillary FBS or SMBG; visit interval follows clinic capacity, ideally no longer than 3 months while targets are not met. Fasting target 4.4–7.0 mmol/L (CPG Table 3-5); older adults 5.0–7.2 (healthy), 5.0–8.3 (complex), 5.6–10.0 (very complex) (CPG Table 6-2). Post-prandial: 4.4–8.5 mmol/L. Insulin (CPG Figure 3-2): basal 10 U or 0.1–0.2 U/kg; titrate on fasting glucose; reduce 10–20% if hypoglycaemia. If HbA1c remains above target although FPG is at target, or basal dose &gt;0.5 U/kg: add prandial insulin 4 U or 10% of basal dose, titrate 1–2 U or 10–15% every 3 days. Total dose &gt;1.5–2.0 U/kg: look for causes (adherence, technique, infection). Stop SU once on full insulin. Glibenclamide is not recommended for age &gt;60. Drug choice by patient profile (CPG Figure 3-5): ASCVD (SGLT2-i / GLP-1 RA), heart failure (SGLT2-i), DKD (SGLT2-i; do not start if eGFR &lt;30), obesity (GLP-1 RA / SGLT2-i), hypoglycaemia risk (DPP-4i / SGLT2-i). Metformin: half dose at eGFR 30–44, stop if eGFR &lt;30. Drug availability is subject to the MOH Medicines Formulary and prescriber category.</p>
   </div>
   <div class="card">
@@ -345,6 +347,8 @@ $('go2').onclick=()=>show('v2');
 function profile(){
   const p={age:num('age'),dur:num('dur'),bmi:num('bmi'),egfr:num('egfr'),ncc:num('ncc')||0};
   ['chd','stroke','pad','hf','alb','ret','lvh','htn','dysl','smk','hypoSev','hypoUn','fall','drive','cld','dem','bed','shortLE','preg'].forEach(k=>p[k]=ck(k));
+  p.uacr=num('uacr');p.albChk=p.alb;
+  if(p.uacr!==null&&p.uacr>=3) p.alb=true;
   return p;
 }
 function elderStatus(p){
@@ -645,7 +649,16 @@ function update(){
   const w=[T.aw];
   {const F=fbsT(T);w.push(L(`Fasting glucose target (capillary FBS / SMBG) for titration between 6-monthly HbA1c tests: ${f1(F[0])}–${f1(F[1])} mmol/L.`,`Sasaran glukosa puasa (FBS kapilari / SMBG) untuk titrasi antara ujian HbA1c 6-bulanan: ${f1(F[0])}–${f1(F[1])} mmol/L.`));}
   if(T.l.v&&T.p.age>40) w.push(L('All patients with diabetes aged >40 should receive a statin regardless of LDL-C. If the target is unattainable, aim for ≥50% reduction.','Semua pesakit DM >40 tahun perlu statin tanpa mengira paras LDL-C. Jika sasaran tidak dapat dicapai, sasarkan penurunan ≥50%.'));
-  if(T.p.egfr===null&&!T.p.alb) w.push(L('Ensure <b>UACR and eGFR</b> are screened once a year to detect DKD early.','Pastikan <b>UACR dan eGFR</b> disaring setahun sekali untuk mengesan DKD lebih awal.'));
+  {const u=T.p.uacr;
+   if(u!==null){
+     const cat=u<3?L('normal (A1)','normal (A1)'):u<=30?L('moderately increased albuminuria (A2)','albuminuria sederhana (A2)'):L('severely increased albuminuria (A3)','albuminuria teruk (A3)');
+     let t=L(`UACR ${u} mg/mmol: ${cat}.`,`UACR ${u} mg/mmol: ${cat}.`);
+     if(u>=3) t+=L(' Counted as albuminuria (DKD) in the targets and plan.',' Dikira sebagai albuminuria (DKD) dalam sasaran dan pelan rawatan.');
+     if(u>=3&&!T.p.albChk) t+=L(' <b>Confirm with repeat UACR within 3–6 months</b> (2 of 3 samples positive); exclude exercise, infection and fever.',' <b>Sahkan dengan ulangan UACR dalam 3–6 bulan</b> (2 daripada 3 sampel positif); kecualikan senaman, jangkitan dan demam.');
+     w.push(t);
+   }
+   if(T.p.egfr===null||u===null) w.push(L('Ensure <b>UACR and eGFR</b> are screened once a year to detect DKD early.','Pastikan <b>UACR dan eGFR</b> disaring setahun sekali untuk mengesan DKD lebih awal.'));
+  }
   if(T.p.egfr===null) w.push(L('eGFR not entered: targets assume normal kidney function.','eGFR tidak diisi: sasaran dikira dengan anggapan fungsi buah pinggang normal.'));
   if(T.l.nh) w.push(L(`Secondary target non-HDL-C: <${T.l.nh} mmol/L; TG <1.7 mmol/L.`,`Sasaran sekunder non-HDL-C: <${T.l.nh} mmol/L; TG <1.7 mmol/L.`));
   $('why').innerHTML='<ul>'+w.map(x=>`<li>${x}</li>`).join('')+'</ul>';
