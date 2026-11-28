@@ -69,7 +69,8 @@ table.ref th,table.ref td{border-bottom:1px solid var(--line);padding:7px 8px;te
 table.ref th{color:var(--ink);font-weight:600;background:#F3F0E8}
 table.ref td.c{text-align:center;white-space:nowrap}
 .refs li{margin:6px 0 6px 18px;font-size:13.5px}
-pre.copy{white-space:pre-wrap;font-family:'IBM Plex Sans',Arial,sans-serif;font-size:13px;background:#F3F0E8;border-radius:8px;padding:12px;margin-top:10px;display:none}
+pre.copy{white-space:pre-wrap;font-family:'IBM Plex Sans',Arial,sans-serif;font-size:14px;line-height:1.5;background:#F3F0E8;border:1px solid #DDD6C8;border-radius:8px;padding:12px 14px;margin:6px 0 0;max-height:420px;overflow:auto;user-select:text}
+.copylab{font-size:13px;font-weight:600;color:#5F6B76;margin-top:14px}
 .toast{font-size:13px;color:var(--green);font-weight:600;align-self:center}
 </style>
 </head>
@@ -176,6 +177,7 @@ pre.copy{white-space:pre-wrap;font-family:'IBM Plex Sans',Arial,sans-serif;font-
     <label class="f" style="margin-top:10px"><span data-ms="Sebab ubah suai (dimasukkan dalam rekod yang disalin)">Reason for adjustment (included in the copied record)</span><input type="text" id="ovWhy" data-ph-en="e.g. patient preference, frailty, side effects" data-ph-ms="cth. pilihan pesakit, kerapuhan, kesan sampingan" placeholder="e.g. patient preference, frailty, side effects" style="font:inherit;font-size:15px;color:var(--ink);border:1px solid #CFC9BC;border-radius:8px;padding:7px 9px"></label>
     <p class="note" data-ms="Ubah selepas perbincangan bersama pesakit (keutamaan, beban rawatan, sokongan keluarga). Panduan rawatan di tab 2 akan mengikut sasaran yang dipilih.">Adjust after discussion with the patient (preferences, treatment burden, family support). The treatment guide in tab 2 follows the targets chosen here.</p>
     <div class="btns"><button class="btn" id="go2" data-ms="Seterusnya: panduan rawatan →">Next: treatment guide →</button><button class="btn sec" id="cp1" data-ms="Salin sasaran">Copy targets</button><span class="toast" id="t1"></span></div>
+    <p class="copylab" data-ms="Teks yang akan disalin (boleh disalin secara manual ke buku rekod)">Text to be copied (can be written manually into the record book)</p>
     <pre class="copy" id="pc1"></pre>
   </div>
 </div>
@@ -247,6 +249,7 @@ pre.copy{white-space:pre-wrap;font-family:'IBM Plex Sans',Arial,sans-serif;font-
     <h3 data-ms="Bukan farmakologi">Non-pharmacological</h3><div id="oN"></div>
     <h3 data-ms="Susulan">Follow-up</h3><div id="oF"></div>
     <div class="btns"><button class="btn" id="cp2" data-ms="Salin pelan untuk rekod">Copy plan for the record</button><span class="toast" id="t2"></span></div>
+    <p class="copylab" data-ms="Teks yang akan disalin (boleh disalin secara manual ke buku rekod)">Text to be copied (can be written manually into the record book)</p>
     <pre class="copy" id="pc2"></pre>
   </div>
 </div>
@@ -626,7 +629,7 @@ function nonpharm(T){
   return {html:`<ol class="steps">${S.join('')}</ol>`,txt:S.map(x=>'- '+strip(x)).join('\n')};
 }
 
-function strip(h){return h.replace(/<[^>]+>/g,'').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&')}
+function strip(h){const d=document.createElement('div');d.innerHTML=h;return d.textContent.replace(/\s+\n/g,'\n').trim()}
 function txtOf(head,S){return strip(head).replace(/[✓✕]/g,m=>m==='✓'?L('[MET] ','[TERCAPAI] '):L('[NOT MET] ','[TIDAK] '))+'\n'+S.map(x=>'- '+strip(x)).join('\n')}
 
 let last={};
@@ -639,7 +642,10 @@ function update(){
     $('why').innerHTML='';$('tgtLine').textContent='';
     const m=wait(L('Complete age and diabetes duration in tab 1 first.','Lengkapkan umur dan tempoh DM di tab 1 dahulu.'));
     $('oA').innerHTML=m;$('oB').innerHTML='';$('oL').innerHTML='';$('oN').innerHTML='';$('oF').innerHTML='';
-    $('cp1').disabled=true;$('cp2').disabled=true;last={};return;
+    $('cp1').disabled=true;$('cp2').disabled=true;last={};
+    $('pc1').textContent=L('The target text appears once age and diabetes duration are entered.','Teks sasaran dipaparkan selepas umur dan tempoh DM dimasukkan.');
+    $('pc2').textContent=L('The plan text appears once readings are entered.','Teks pelan dipaparkan selepas bacaan dimasukkan.');
+    return;
   }
   const T=targets();
   $('tA').textContent=fmtA2(T.a,T.elder)+(T.aOv?'*':'');
@@ -675,14 +681,17 @@ function update(){
   $('cp1').disabled=false;$('cp2').disabled=!any;
   last={T,g,b,l,n,fu};
   $('pc1').textContent=tgtText(T);
+  $('pc2').textContent=any?planText(last):L('The plan text appears once readings are entered.','Teks pelan dipaparkan selepas bacaan dimasukkan.');
+  $('pc1').textContent=tgtText(T);
 }
 function tgtText(T){const F=fbsT(T);return L('INDIVIDUAL TARGETS (T2T Protocol, Kedah SHD)','SASARAN INDIVIDU (Protokol T2T, JKN Kedah)')+`\nHbA1c: ${fmtA2(T.a,T.elder)}${T.aOv?L(' (adjusted; suggested ',' (diubah suai; cadangan ')+fmtA2(T.aAuto,T.elder)+')':''}\n`+L('Fasting glucose (FBS/SMBG): ','Glukosa puasa (FBS/SMBG): ')+`${f1(F[0])}–${f1(F[1])} mmol/L\nBP: ${T.b.txt} mmHg\nLDL-C: ${T.l.txt}${T.l.v?' mmol/L ('+(T.lOv?L('set by doctor','ditetapkan doktor'):L('risk ','risiko ')+T.l.cat)+')':''}\n`+L('Basis: ','Asas: ')+T.aw+((T.aOv||T.bOv||T.lOv)?'\n'+L('Adjusted by doctor: ','Diubah suai oleh doktor: ')+[T.aOv?'HbA1c':'',T.bOv?'BP':'',T.lOv?'LDL-C':''].filter(Boolean).join(', ')+($('ovWhy').value.trim()?L('. Reason: ','. Sebab: ')+$('ovWhy').value.trim():''):'')}
 async function copyOut(text,pre,toast){
   try{await navigator.clipboard.writeText(text);$(toast).textContent=L('Copied','Disalin');setTimeout(()=>$(toast).textContent='',2000);}
-  catch(e){$(pre).style.display='block';$(pre).textContent=text;$(toast).textContent=L('Select the text below and copy','Pilih teks di bawah dan salin');}
+  catch(e){$(toast).textContent=L('Select the text below and copy','Pilih teks di bawah dan salin');}
 }
 $('cp1').onclick=()=>copyOut(tgtText(last.T),'pc1','t1');
-$('cp2').onclick=()=>{const X=last;const t=tgtText(X.T)+'\n\n'+L('GLYCAEMIC: ','GLISEMIK: ')+X.g.txt+'\n\n'+L('BLOOD PRESSURE: ','TEKANAN DARAH: ')+X.b.txt+'\n\nLDL-C: '+X.l.txt+'\n\n'+L('NON-PHARMACOLOGICAL:\n','BUKAN FARMAKOLOGI:\n')+X.n.txt+'\n\n'+L('FOLLOW-UP: ','SUSULAN: ')+X.fu;copyOut(t,'pc2','t2')};
+function planText(X){return tgtText(X.T)+'\n\n'+L('GLYCAEMIC: ','GLISEMIK: ')+X.g.txt+'\n\n'+L('BLOOD PRESSURE: ','TEKANAN DARAH: ')+X.b.txt+'\n\nLDL-C: '+X.l.txt+'\n\n'+L('NON-PHARMACOLOGICAL:\n','BUKAN FARMAKOLOGI:\n')+X.n.txt+'\n\n'+L('FOLLOW-UP: ','SUSULAN: ')+X.fu}
+$('cp2').onclick=()=>copyOut(planText(last),'pc2','t2');
 document.querySelectorAll('input,select').forEach(e=>{e.addEventListener('input',update);e.addEventListener('change',update)});
 applyLang();
 </script>
